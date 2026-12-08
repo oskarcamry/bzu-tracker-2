@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080a0e">
+  <meta name="description" content="FORGE — дневник питания и силовых тренировок. Отслеживание белков, углеводов и жиров, закрытие дня и история.">
+  <title>FORGE — питание и силовые</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23d4ff5e'/%3E%3Cg stroke='%23121600' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M11 9v14M7.5 12v8M21 9v14M24.5 12v8M11 16h10'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#" id="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+          <path d="M6.5 6.5v11M3.5 9.5v5M17.5 6.5v11M20.5 9.5v5M6.5 12h11"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <strong>FORGE</strong>
+        <small>питание · силовые</small>
+      </span>
+    </a>
+
+    <nav class="tabs" role="tablist" aria-label="Разделы">
+      <button class="tab is-active" data-tab="nutrition" role="tab" aria-selected="true">Питание</button>
+      <button class="tab" data-tab="strength" role="tab" aria-selected="false">Силовые</button>
+      <button class="tab" data-tab="history" role="tab" aria-selected="false">История</button>
+    </nav>
+  </header>
+
+  <main class="wrap">
+
+    <!-- ================= ПИТАНИЕ ================= -->
+    <section id="panel-nutrition" class="panel" role="tabpanel" aria-label="Питание">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">Дневник питания</p>
+          <h1 id="nutri-date">8 декабря 2026</h1>
+          <p class="sub" id="nutri-sub">вторник</p>
+        </div>
+        <div class="day-nav" aria-label="Выбор дня">
+          <button class="icon-btn" id="nutri-prev" aria-label="Предыдущий день" title="Предыдущий день">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <button class="btn ghost sm" id="nutri-today">Сегодня</button>
+          <button class="icon-btn" id="nutri-next" aria-label="Следующий день" title="Следующий день">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="card hero">
+        <div class="hero-left">
+          <div class="status-row">
+            <span class="status-pill" id="nutri-status"><i></i><span>День открыт</span></span>
+          </div>
+
+          <div class="kcal-block">
+            <p class="kicker">Калории</p>
+            <div class="kcal-line">
+              <strong id="nutri-kcal">0</strong>
+              <span id="nutri-kcal-goal">/ 2 065 ккал</span>
+            </div>
+            <div class="track"><i id="nutri-kcal-bar"></i></div>
+            <p class="micro-note" id="nutri-kcal-note">Осталось 2 065 ккал</p>
+          </div>
+
+          <div class="goals">
+            <div class="goals-head">
+              <span>Дневные нормы</span>
+              <button class="link-btn" id="goals-toggle" type="button">Изменить</button>
+            </div>
+            <p class="goals-summary" id="goals-summary">Б 150 г · У 220 г · Ж 65 г</p>
+
+            <form class="goals-form" id="goals-form" hidden>
+              <label>Белки<input id="goal-p" type="number" min="1" max="1000" step="1" required></label>
+              <label>Углеводы<input id="goal-c" type="number" min="1" max="1000" step="1" required></label>
+              <label>Жиры<input id="goal-f" type="number" min="1" max="600" step="1" required></label>
+              <div class="goals-actions">
+                <button class="btn primary sm" type="submit">Сохранить</button>
+                <button class="btn ghost sm" type="button" id="goals-cancel">Отмена</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="ring-grid">
+          <div class="ring-card macro-p" id="ring-card-p">
+            <div class="gauge">
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <circle class="gauge-track" cx="60" cy="60" r="52"></circle>
+                <circle class="gauge-fill" id="ring-p" cx="60" cy="60" r="52" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"></circle>
+              </svg>
+              <div class="gauge-center"><strong id="ring-p-val">0</strong><span>г</span></div>
+            </div>
+            <p class="ring-name">Белки</p>
+            <p class="ring-goal" id="ring-p-goal">из 150 г</p>
+          </div>
+
+          <div class="ring-card macro-c" id="ring-card-c">
+            <div class="gauge">
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <circle class="gauge-track" cx="60" cy="60" r="52"></circle>
+                <circle class="gauge-fill" id="ring-c" cx="60" cy="60" r="52" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"></circle>
+              </svg>
+              <div class="gauge-center"><strong id="ring-c-val">0</strong><span>г</span></div>
+            </div>
+            <p class="ring-name">Углеводы</p>
+            <p class="ring-goal" id="ring-c-goal">из 220 г</p>
+          </div>
+
+          <div class="ring-card macro-f" id="ring-card-f">
+            <div class="gauge">
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <circle class="gauge-track" cx="60" cy="60" r="52"></circle>
+                <circle class="gauge-fill" id="ring-f" cx="60" cy="60" r="52" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"></circle>
+              </svg>
+              <div class="gauge-center"><strong id="ring-f-val">0</strong><span>г</span></div>
+            </div>
+            <p class="ring-name">Жиры</p>
+            <p class="ring-goal" id="ring-f-goal">из 65 г</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <form class="card form-card" id="food-form" autocomplete="off">
+          <div class="card-head">
+            <h2>Добавить приём пищи</h2>
+          </div>
+
+          <div class="food-top">
+            <label class="field">
+              <span>Название <em>необязательно</em></span>
+              <input id="food-name" type="text" maxlength="60" placeholder="Можно не заполнять">
+            </label>
+
+            <label class="field field-kcal">
+              <span>Калории, ккал</span>
+              <input id="food-kcal" type="number" min="0" max="20000" step="1" inputmode="numeric" placeholder="0">
+            </label>
+          </div>
+
+          <div class="macro-inputs">
+            <label class="field macro-p">
+              <span>Белки, г</span>
+              <input id="food-p" type="number" min="0" max="1000" step="0.1" inputmode="decimal" placeholder="0">
+            </label>
+            <label class="field macro-c">
+              <span>Углеводы, г</span>
+              <input id="food-c" type="number" min="0" max="1500" step="0.1" inputmode="decimal" placeholder="0">
+            </label>
+            <label class="field macro-f">
+              <span>Жиры, г</span>
+              <input id="food-f" type="number" min="0" max="1000" step="0.1" inputmode="decimal" placeholder="0">
+            </label>
+          </div>
+
+          <button class="btn primary block" id="food-submit" type="submit">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            Добавить в день
+          </button>
+          <p class="form-hint">Калории можно ввести вручную — если оставить поле пустым, они посчитаются из БЖУ. Название необязательно.</p>
+        </form>
+
+        <section class="card list-card">
+          <div class="card-head">
+            <h2>Записи за день</h2>
+            <span class="count" id="food-count">0</span>
+          </div>
+          <div class="rows" id="food-list"></div>
+          <div class="totals" id="food-totals"></div>
+        </section>
+      </div>
+
+      <div class="card close-card" id="close-card">
+        <span class="close-icon" id="close-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+        </span>
+        <div class="close-text">
+          <h3 id="close-title">Завершить день</h3>
+          <p id="close-desc">Закройте день, когда закончите вносить еду — итоги сохранятся в историю.</p>
+        </div>
+        <div class="close-actions" id="close-actions">
+          <button class="btn primary" data-action="close" type="button">Закрыть день</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= СИЛОВЫЕ ================= -->
+    <section id="panel-strength" class="panel" role="tabpanel" aria-label="Силовые" hidden>
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">Силовые тренировки</p>
+          <h1 id="str-date">8 декабря 2026</h1>
+          <p class="sub" id="str-sub">вторник</p>
+        </div>
+        <div class="day-nav" aria-label="Выбор дня">
+          <button class="icon-btn" id="str-prev" aria-label="Предыдущий день" title="Предыдущий день">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <button class="btn ghost sm" id="str-today">Сегодня</button>
+          <button class="icon-btn" id="str-next" aria-label="Следующий день" title="Следующий день">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-card">
+          <p class="stat-label">Объём</p>
+          <p class="stat-value"><span id="str-volume">0</span><small>кг</small></p>
+          <span class="stat-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6.5 6.5v11M3.5 9.5v5M17.5 6.5v11M20.5 9.5v5M6.5 12h11"/></svg>
+          </span>
+        </div>
+        <div class="stat-card">
+          <p class="stat-label">Подходы</p>
+          <p class="stat-value"><span id="str-sets">0</span><small>шт</small></p>
+          <span class="stat-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+          </span>
+        </div>
+        <div class="stat-card">
+          <p class="stat-label">Упражнения</p>
+          <p class="stat-value"><span id="str-count">0</span><small>шт</small></p>
+          <span class="stat-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg>
+          </span>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <form class="card form-card" id="lift-form" autocomplete="off">
+          <div class="card-head">
+            <h2>Добавить упражнение</h2>
+          </div>
+
+          <label class="field">
+            <span>Упражнение</span>
+            <input id="lift-name" type="text" maxlength="60" list="lift-names" placeholder="Например, жим лёжа" required>
+            <datalist id="lift-names"></datalist>
+          </label>
+
+          <div class="lift-inputs">
+            <label class="field">
+              <span>Вес, кг</span>
+              <input id="lift-weight" type="number" min="0" max="1000" step="0.5" inputmode="decimal" placeholder="0">
+            </label>
+            <label class="field">
+              <span>Подходы</span>
+              <input id="lift-sets" type="number" min="1" max="100" step="1" inputmode="numeric" value="3" required>
+            </label>
+            <label class="field">
+              <span>Повторения</span>
+              <input id="lift-reps" type="number" min="1" max="500" step="1" inputmode="numeric" value="8" required>
+            </label>
+          </div>
+
+          <button class="btn primary block" id="lift-submit" type="submit">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            Добавить упражнение
+          </button>
+          <p class="form-hint">Объём считается как вес × подходы × повторения.</p>
+        </form>
+
+        <section class="card list-card">
+          <div class="card-head">
+            <h2>Упражнения за день</h2>
+            <span class="count" id="lift-list-count">0</span>
+          </div>
+          <div class="rows" id="lift-list"></div>
+          <div class="totals" id="lift-totals"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ================= ИСТОРИЯ ================= -->
+    <section id="panel-history" class="panel" role="tabpanel" aria-label="История" hidden>
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">Архив</p>
+          <h1>История</h1>
+          <p class="sub">Закрытые дни, питание и все тренировки</p>
+        </div>
+      </div>
+
+      <div class="stat-grid four">
+        <div class="stat-card">
+          <p class="stat-label">Закрытых дней</p>
+          <p class="stat-value"><span id="hist-closed">0</span><small>дн</small></p>
+        </div>
+        <div class="stat-card">
+          <p class="stat-label">Тренировок</p>
+          <p class="stat-value"><span id="hist-workouts">0</span><small>дн</small></p>
+        </div>
+        <div class="stat-card">
+          <p class="stat-label">Серия</p>
+          <p class="stat-value"><span id="hist-streak">0</span><small>дн</small></p>
+        </div>
+        <div class="stat-card">
+          <p class="stat-label">Общий объём</p>
+          <p class="stat-value"><span id="hist-volume">0</span><small>кг</small></p>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="Фильтр истории">
+          <button class="chip is-active" data-filter="all">Все</button>
+          <button class="chip" data-filter="nutrition">Питание</button>
+          <button class="chip" data-filter="strength">Силовые</button>
+        </div>
+        <span class="toolbar-note" id="hist-count"></span>
+      </div>
+
+      <div class="history-list" id="history-list"></div>
+
+      <div class="card data-card">
+        <div class="data-text">
+          <h3>Ваши данные</h3>
+          <p>Всё хранится локально в этом браузере. Сделайте резервную копию, чтобы не потерять историю при очистке данных.</p>
+        </div>
+        <div class="data-actions">
+          <button class="btn ghost" id="export-btn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg>
+            Экспорт
+          </button>
+          <button class="btn ghost" id="import-btn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m0 0L8 7m4-4l4 4M4 21h16"/></svg>
+            Импорт
+          </button>
+          <button class="btn danger" id="reset-btn" type="button">Сбросить всё</button>
+          <input type="file" id="import-file" accept="application/json,.json" hidden>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Данные не покидают ваш браузер</span>
+    <span class="footer-dot"></span>
+    <span>localStorage</span>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <dialog class="confirm" id="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-text">
+    <h3 id="confirm-title">Подтвердите действие</h3>
+    <p id="confirm-text">Это действие нельзя отменить.</p>
+    <div class="confirm-actions">
+      <button class="btn ghost" id="confirm-cancel" type="button">Отмена</button>
+      <button class="btn primary" id="confirm-ok" type="button">Подтвердить</button>
+    </div>
+  </dialog>
+
+  <noscript>Для работы приложения включите JavaScript.</noscript>
+  <script src="app.js" defer></script>
+</body>
+</html>
